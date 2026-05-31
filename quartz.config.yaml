@@ -249,8 +249,8 @@ plugins:
       includedProperties:
         - description
         - tags
+      excludedProperties: 
         - aliases
-      excludedProperties: []
       hidePropertiesView: false
       delimiters: ---
       language: yaml
