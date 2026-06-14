@@ -1,0 +1,25 @@
+name: Deploy Worker
+
+on:
+  push:
+    branches:
+      - main # Triggers the deploy every time you push to the main branch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    name: Deploy to Cloudflare Workers
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        # If you use npm. Change to 'yarn install' or 'pnpm install' if needed.
+        run: npm ci 
+
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # If your wrangler.json / wrangler.toml is in a subfolder, 
+          # you can specify it here, e.g., workingDirectory: 'subfolder'
