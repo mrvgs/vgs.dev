@@ -1,4 +1,0 @@
-#snowflake #architect #dataengineer
-
-
-
