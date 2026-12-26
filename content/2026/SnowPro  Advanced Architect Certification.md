@@ -14,7 +14,6 @@ Before going into exam or starting things i recommend you to have look into the 
 https://learn.snowflake.com/en/certifications/snowpro-advanced-architect/?pdf_name=SnowProArchitectStudyGuide
 
 
-![[Sample]]
 
 
 
