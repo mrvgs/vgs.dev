@@ -15,3 +15,6 @@ quartz/cli/tui/dist/
 *.tfstate
 *.tfstate.*
 *.tfplan
+
+
+openspec/
