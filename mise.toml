@@ -1,0 +1,29 @@
+[tools]
+node = "22.22.0"
+
+[env]
+QUARTZ_VERSION = "5.6.0"
+
+[tasks.install]
+description = "Fetch and install the external Quartz framework (cached outside this repo)"
+run = "scripts/quartz.sh --setup"
+
+[tasks.build]
+description = "Build the Quartz site into public/"
+run = "scripts/quartz.sh site-build"
+
+[tasks.dev]
+description = "Build and serve the Quartz site locally with live reload"
+run = "scripts/quartz.sh site-build --serve"
+
+[tasks.serve]
+description = "Build and serve the Quartz site locally with live reload"
+run = "scripts/quartz.sh site-build --serve"
+
+[tasks.doctor]
+description = "Check Quartz config and plugins"
+run = "scripts/quartz.sh plugin doctor --config \"$PWD/quartz.config.yaml\""
+
+[tasks.quartz]
+description = "Run the external Quartz CLI (pass arguments after --)"
+run = "scripts/quartz.sh"

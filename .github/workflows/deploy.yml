@@ -3,23 +3,42 @@ name: Deploy Worker
 on:
   push:
     branches:
-      - main # Triggers the deploy every time you push to the main branch
+      - master
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    name: Deploy to Cloudflare Workers
+    name: Build Quartz and deploy to Cloudflare Workers
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Install dependencies
-        # If you use npm. Change to 'yarn install' or 'pnpm install' if needed.
-        run: npm ci 
+      - name: Build Quartz site
+        uses: quartz-community/action@v1
+        with:
+          quartz-version: "5.6.0"
+          directory: content
+          config: quartz.config.yaml
+          output: public
+          node-version: "22.22.0"
+          upload-pages-artifact: false
+
+      - name: Setup OpenTofu
+        uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: "1.13.13"
 
       - name: Deploy to Cloudflare
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          # If your wrangler.json / wrangler.toml is in a subfolder, 
-          # you can specify it here, e.g., workingDirectory: 'subfolder'
+        working-directory: infra
+        run: |
+          tofu init -input=false
+          tofu apply -auto-approve -input=false
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
